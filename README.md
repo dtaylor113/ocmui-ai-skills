@@ -14,11 +14,13 @@ Harness-agnostic [Agent Skills](https://agentskills.io) (`SKILL.md`). Works with
 
 ## Install
 
+### Option A — `npx skills` (recommended)
+
 ```bash
 npx skills add dtaylor113/ocmui-ai-skills -g -a cursor -y
 ```
 
-That installs into `~/.cursor/skills/` (available in all Cursor projects).
+Installs into `~/.cursor/skills/` (available in all Cursor projects).
 
 Update later:
 
@@ -26,13 +28,39 @@ Update later:
 npx skills update -g
 ```
 
-In chat, use `/ocmui-refinement` or `/code-review`, or ask in natural language
-(e.g. “help me refine OCMUI-1234”, “review PR 511”).
-
 > **Note:** If you already have folders named `ocmui-refinement` or `code-review`
 > under `~/.cursor/skills/`, this install **replaces** them with the versions from
 > this repo (same skill name = overwrite). Rename or back up any personal copies
-> first (e.g. `ocmui-refinement_original`).
+> first (e.g. `cp -R ~/.cursor/skills/code-review ~/.cursor/skills/code-review_backup`).
+
+### Option B — Cursor marketplace
+
+1. Open **Cursor → Customize**.
+2. **Import marketplace from GitHub:**  
+   `https://github.com/dtaylor113/ocmui-ai-skills`
+3. Install the **ocmui-ai** plugin (user or project scope).
+4. Confirm skills appear under Customize → Skills (`ocmui-refinement`, `code-review`).
+
+### Option C — Clone (contribute / edit skills)
+
+Use this if you want to change the skills and open PRs:
+
+```bash
+git clone https://github.com/dtaylor113/ocmui-ai-skills.git
+cd ocmui-ai-skills
+mkdir -p ~/.cursor/skills
+
+ln -sfn "$(pwd)/skills/ocmui-refinement" ~/.cursor/skills/ocmui-refinement
+ln -sfn "$(pwd)/skills/code-review" ~/.cursor/skills/code-review
+```
+
+Edit under `skills/`, commit, and open a PR against `main`. Same overwrite caveat as
+Option A if those names already exist under `~/.cursor/skills/`.
+
+---
+
+After any install, in chat use `/ocmui-refinement` or `/code-review`, or ask in
+natural language (e.g. “help me refine OCMUI-1234”, “review PR 511”).
 
 ---
 
@@ -74,10 +102,10 @@ Trigger examples: “review PR 123”, “code review this PR”.
 
 ## Updating / contributing
 
-1. Clone this repo and edit under `skills/`.
+1. Prefer **Option C** (clone + symlinks) when editing.
 2. Keep templates next to `ocmui-refinement` in sync when the team DDR process changes.
-3. Open a PR against `main` (or push if you have write access).
-4. Teammates: `npx skills update -g`.
+3. Open a PR against `main`.
+4. Consumers on Option A: `npx skills update -g`. Marketplace users: refresh the marketplace.
 
 **uhc-portal:** skills are **not** maintained inside the product repo. If you still see
 `docs/ai/skills/` there, treat this GitHub repo as the source of truth.
