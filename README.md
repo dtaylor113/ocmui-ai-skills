@@ -10,82 +10,48 @@ Harness-agnostic [Agent Skills](https://agentskills.io) (`SKILL.md`). Works with
 | **ocmui-refinement** | Feature refinement + DDR drafting + implementation stories (bundles DDR/Jira templates) |
 | **code-review** | Multi-pass PR review against uhc-portal guidelines + CodeRabbit |
 
-> **Not included (yet):** `code-creation`, personal weekly-status skills.
-
 ---
 
 ## Install (pick one)
 
-### Option A — Cursor (recommended for the team)
+### Option A — Cursor marketplace
 
-One-time: add this repo as a marketplace, then install the **ocmui-ai** plugin.
-
-1. Open **Cursor → Customize** (or **Dashboard → Plugins & MCPs** on Teams).
+1. Open **Cursor → Customize**.
 2. **Import marketplace from GitHub:**  
    `https://github.com/dtaylor113/ocmui-ai-skills`
 3. Install the **ocmui-ai** plugin (user or project scope).
 4. Confirm skills appear under Customize → Skills (`ocmui-refinement`, `code-review`).
-5. In chat, invoke with `/ocmui-refinement` or `/code-review`, or ask in natural language
+5. In chat, use `/ocmui-refinement` or `/code-review`, or ask in natural language
    (e.g. “help me refine OCMUI-1234”, “review PR 511”).
-
-**Teams/Enterprise:** a team admin can import this public repo as a **team marketplace**
-so everyone sees the same plugins. Individuals can still import the marketplace themselves
-depending on plan settings.
-
-**Local smoke-test (optional):**
-
-```bash
-mkdir -p ~/.cursor/plugins/local
-ln -sfn /path/to/ocmui-ai-skills ~/.cursor/plugins/local/ocmui-ai-skills
-# Developer: Reload Window → Customize → confirm ocmui-ai skills
-```
 
 ### Option B — `npx skills` (any supported agent)
 
-Installs skills into the agent folders Cursor / Claude / Codex expect:
-
 ```bash
-# From any directory (Node.js 22.20+)
-npx skills add dtaylor113/ocmui-ai-skills
+# Global install for Cursor (recommended)
+npx skills add dtaylor113/ocmui-ai-skills -g -a cursor -y
 
-# Or pin specific skills
-npx skills add dtaylor113/ocmui-ai-skills --skill ocmui-refinement
-npx skills add dtaylor113/ocmui-ai-skills --skill code-review
-
-# User-global (all projects)
-npx skills add dtaylor113/ocmui-ai-skills -g
+# Or install both skills into the current project only
+npx skills add dtaylor113/ocmui-ai-skills -a cursor -y
 ```
+
+`-g` puts skills in `~/.cursor/skills/` (all projects). Without `-g`, they land in
+the **current directory’s** project skill folders.
 
 Update later:
 
 ```bash
-npx skills update
+npx skills update -g
 ```
 
 ### Option C — Symlink / clone
 
 ```bash
 git clone https://github.com/dtaylor113/ocmui-ai-skills.git
-mkdir -p ~/.cursor/skills ~/.agents/skills
+mkdir -p ~/.cursor/skills
 
 ln -sfn "$(pwd)/ocmui-ai-skills/skills/ocmui-refinement" ~/.cursor/skills/ocmui-refinement
 ln -sfn "$(pwd)/ocmui-ai-skills/skills/code-review" ~/.cursor/skills/code-review
-# Optional mirrors:
-# ln -sfn ... ~/.agents/skills/ocmui-refinement
 ```
-
----
-
-## After install — what else you need
-
-| Need | Notes |
-| --- | --- |
-| **uhc-portal checkout** | Required for refinement Phase 3 (read `src/`) and for code-review (reads `AGENTS.md`, `docs/*`) |
-| **Jira** | `$JIRA_EMAIL` + `$JIRA_TOKEN`, **or** Atlassian MCP in Cursor |
-| **GitHub CLI** | `gh` authenticated — PR review + optional API model lookups |
-| **Draft output dir** | For refinement: a folder **outside** uhc-portal for notes/DDR drafts |
-
-No tokens or secrets belong in this repo. Never commit API tokens.
 
 ---
 
@@ -96,12 +62,12 @@ ocmui-ai-skills/
 ├── README.md
 ├── LICENSE
 ├── .cursor-plugin/
-│   ├── marketplace.json    # Cursor team / import marketplace
+│   ├── marketplace.json    # Cursor import marketplace
 │   └── plugin.json         # Single "ocmui-ai" plugin (both skills)
 └── skills/
     ├── ocmui-refinement/
     │   ├── SKILL.md
-    │   └── templates/      # DDR + Jira templates (SoT for refinement)
+    │   └── templates/      # DDR + Jira templates
     └── code-review/
         └── SKILL.md
 ```
@@ -114,17 +80,14 @@ ocmui-ai-skills/
 
 Trigger examples: “refine OCMUI-…”, “help me draft a DDR”, “break this epic into stories”.
 
-- Opens with a roadmap gate; waits for your `draft_ddr_dir`.
-- Uses **bundled** `skills/ocmui-refinement/templates/` (not uhc-portal).
-- Still needs a **uhc-portal** workspace open for codebase analysis.
+- Opens with a roadmap gate; prompts for `draft_ddr_dir` and Jira access as needed.
+- Uses **bundled** `templates/` next to the skill.
 
 ### code-review
 
 Trigger examples: “review PR 123”, “code review this PR”.
 
-- Reads the **target repo’s** `AGENTS.md` and docs (typically uhc-portal).
-- Fetches CodeRabbit comments; multi-pass review; **shows** GitHub comment text
-  and waits for approval before posting.
+- Multi-pass review; shows GitHub comment text and waits for approval before posting.
 
 ---
 
@@ -133,7 +96,7 @@ Trigger examples: “review PR 123”, “code review this PR”.
 1. Clone this repo and edit under `skills/`.
 2. Keep templates next to `ocmui-refinement` in sync when the team DDR process changes.
 3. Open a PR against `main` (or push if you have write access).
-4. Teammates: refresh the Cursor marketplace / run `npx skills update`.
+4. Teammates: refresh the Cursor marketplace / run `npx skills update -g`.
 
 **uhc-portal:** skills are **not** maintained inside the product repo. If you still see
 `docs/ai/skills/` there, treat this GitHub repo as the source of truth.
