@@ -1,0 +1,21 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/marketplace.json",
+  "name": "ocmui-ai-skills",
+  "displayName": "OCM UI AI Skills",
+  "owner": {
+    "name": "Dave Taylor",
+    "email": "dtaylor@redhat.com"
+  },
+  "metadata": {
+    "description": "Agent skills for OCM UI (console.redhat.com/openshift): refinement/DDR workflows and PR code review.",
+    "version": "0.1.0",
+    "pluginRoot": "."
+  },
+  "plugins": [
+    {
+      "name": "ocmui-ai",
+      "source": ".",
+      "description": "ocmui-refinement (DDR + stories) and code-review for uhc-portal"
+    }
+  ]
+}

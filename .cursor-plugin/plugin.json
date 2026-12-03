@@ -1,0 +1,12 @@
+{
+  "name": "ocmui-ai",
+  "displayName": "OCM UI AI Skills",
+  "description": "OCM UI agent skills: feature refinement/DDR drafting and pull-request code review for uhc-portal.",
+  "version": "0.1.0",
+  "author": {
+    "name": "OCM UI team",
+    "email": "dtaylor@redhat.com"
+  },
+  "license": "MIT",
+  "keywords": ["ocmui", "uhc-portal", "refinement", "ddr", "code-review"]
+}
